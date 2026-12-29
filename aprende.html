@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprende conmigo · Catalina García</title>
+<meta name="description" content="Laboratorios interactivos para aprender datos, Snowflake, Fabric, Git, redes e IA con analogías sencillas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="María Catalina García Cañas · Analytics &amp; Data Engineering, IA y seguridad de IA">
+<meta property="og:description" content="Antes inspeccionaba equipos en campo. Ahora inspecciono datos. Analytics Consultant, estudiante de IA.">
+<meta property="og:image" content="https://mariacatalinagarciacanas.github.io/quien-soy/catalina.webp">
+<meta property="og:url" content="https://mariacatalinagarciacanas.github.io/quien-soy/aprende.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<!-- Estilo del puntero personalizado: lo escribe js/app.js -->
+<style id="cursorStyle"></style>
+</head>
+<body>
+<a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+<!-- ============ BARRA SUPERIOR: marca, secciones, idioma, puntero y tema ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">← Catalina</a>
+    <nav class="nav" id="nav" aria-label="Secciones" data-i18n-aria="nav_aria">
+      <a href="index.html#proyectos" data-i18n="nav_proj">Proyectos</a>
+      <a href="index.html#contenido-edu">YouTube</a>
+      <a href="index.html#camino" data-i18n="nav_path">Mi camino</a>
+      <a href="#aprende" class="on" aria-current="page" data-i18n="nav_learn">Aprende</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="tbtn lang" id="lang" aria-label="Read in English"><span data-l="es">ES</span>·<span data-l="en">EN</span></button>
+      <button type="button" class="tbtn icon" id="curBtn" aria-expanded="false" aria-controls="curPanel" aria-label="Personalizar el puntero">🖱️</button>
+      <button type="button" class="tbtn icon" id="theme" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+      <div class="panel" id="curPanel" hidden>
+        <h2 data-i18n="cp_t">Tu puntero</h2>
+        <p data-i18n="cp_p">Elige cómo quieres verlo mientras navegas. Se guarda en este navegador.</p>
+        <fieldset>
+          <legend data-i18n="cp_shape">Forma</legend>
+          <div class="opts" id="optShape">
+            <button type="button" data-v="normal" data-i18n="sh_normal">Normal</button>
+            <button type="button" data-v="big" data-i18n="sh_big">Grande</button>
+            <button type="button" data-v="wand" data-i18n="sh_wand">🪄 Varita</button>
+            <button type="button" data-v="snow" data-i18n="sh_snow">❄️ Copo</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="cp_trail">Rastro</legend>
+          <div class="opts" id="optTrail">
+            <button type="button" data-v="mix" data-i18n="tr_mix">❄️✨ Mi mezcla</button>
+            <button type="button" data-v="flowers" data-i18n="tr_flowers">🌸 Flores</button>
+            <button type="button" data-v="stars" data-i18n="tr_stars">⭐ Estrellas</button>
+            <button type="button" data-v="hearts" data-i18n="tr_hearts">💜 Corazones</button>
+            <button type="button" data-v="off" data-i18n="tr_off">Sin rastro</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- ============ 6. APRENDE CONMIGO (LABORATORIO CON PESTAÑAS) ============ -->
+  <section class="section" id="aprende" style="padding-top:40px" aria-labelledby="t-aprende">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="t-aprende" data-i18n="s_learn">Aprende conmigo</h2>
+          <p class="lead" data-i18n="s_learn_l">Cada pestaña es un tema que estudio. Cada ficha trae el problema, los conceptos, un diagrama, un ejemplo con código, lo que deberías ver y los errores comunes.</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="labTabs" role="tablist" aria-label="Temas para aprender" data-i18n-aria="tabs_aria">
+        <button type="button" class="tab" role="tab" id="tab-snow" aria-controls="panel-snow" aria-selected="true">❄️ Snowflake</button>
+        <button type="button" class="tab" role="tab" id="tab-medal" aria-controls="panel-medal" aria-selected="false" tabindex="-1" data-i18n="toc_medal">🏅 Medallion</button>
+        <button type="button" class="tab" role="tab" id="tab-sqlpy" aria-controls="panel-sqlpy" aria-selected="false" tabindex="-1">🐍 SQL + Python</button>
+        <button type="button" class="tab" role="tab" id="tab-git" aria-controls="panel-git" aria-selected="false" tabindex="-1" data-i18n="toc_git">🌿 Git y GitHub</button>
+        <button type="button" class="tab" role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false" tabindex="-1" data-i18n="toc_cloud">☁️ Nube</button>
+        <button type="button" class="tab" role="tab" id="tab-agent" aria-controls="panel-agent" aria-selected="false" tabindex="-1" data-i18n="toc_agent">🛡️ Agentes y seguridad</button>
+        <button type="button" class="tab" role="tab" id="tab-pbi" aria-controls="panel-pbi" aria-selected="false" tabindex="-1">📊 Power BI</button>
+        <button type="button" class="tab" role="tab" id="tab-dp" aria-controls="panel-dp" aria-selected="false" tabindex="-1">🧱 DP-700</button>
+        <button type="button" class="tab" role="tab" id="tab-net" aria-controls="panel-net" aria-selected="false" tabindex="-1" data-i18n="toc_net">🌐 Redes</button>
+        <button type="button" class="tab" role="tab" id="tab-vs" aria-controls="panel-vs" aria-selected="false" tabindex="-1">🧑‍💻 VS Code</button>
+        <button type="button" class="tab" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="false" tabindex="-1" data-i18n="toc_ia">🤖 IA</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-snow" aria-labelledby="tab-snow">
+        <article class="block" aria-labelledby="b-snow" id="a-snow">
+              <header><span class="em snow">❄️</span><h3 id="b-snow" data-i18n="b_snow">Snowflake <small>datos en la nube</small></h3></header>
+              <p data-i18n="b_snow_p">Lo uso a diario en el trabajo. Aquí van mis apuntes.</p>
+              <div class="lesson">
+                <h4 data-i18n="g_t">Granularidad: ¿cuánto detalle tiene cada fila?</h4>
+                <div class="seg" role="group" aria-label="Nivel de detalle" data-i18n-aria="g_aria" id="segG">
+                  <button type="button" data-g="dia" aria-pressed="true" data-i18n="g_dia">Por día</button>
+                  <button type="button" data-g="mes" aria-pressed="false" data-i18n="g_mes">Por mes</button>
+                  <button type="button" data-g="anio" aria-pressed="false" data-i18n="g_anio">Por año</button>
+                </div>
+                <div class="tablewrap"><table>
+                  <thead><tr><th id="colname">Día</th><th class="n" data-i18n="g_sales">Ventas</th></tr></thead>
+                  <tbody id="rows"></tbody>
+                </table></div>
+                <p class="count" id="count"></p>
+                <p class="why" id="why"></p>
+              </div>
+            </article>
+
+        <article class="block ficha" aria-labelledby="fh-snowload">
+          <header><span class="em">❄️</span><h3 id="fh-snowload" data-i18n="lab_snowload_title">Cargar un CSV a Snowflake y limpiarlo</h3></header>
+          <p class="lvl"><span class="sk work" data-i18n="lab_snowload_level">Lo uso en mi trabajo</span></p>
+          <div class="f-grid">
+            <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_snowload_prob">Tienes un CSV en tu computador y necesitas una tabla confiable en Snowflake, sin que un valor malo detenga toda la carga.</p></section>
+            <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_snowload_concepts"><li><b>Stage:</b> un lugar donde Snowflake recibe archivos antes de cargarlos.</li><li><b>COPY INTO:</b> el comando que mueve el archivo del stage a una tabla.</li><li><b>TRY_TO_*:</b> convierten tipos y devuelven NULL si falla, en vez de romper la consulta.</li></ul></section>
+          </div>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>CSV local --PUT--&gt; STAGE --COPY INTO--&gt; tabla bronze --CREATE TABLE AS--&gt; tabla silver</code></pre>
+          <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_snowload_example">Cargo todo como texto a una tabla bronze y convierto fechas y montos en la tabla silver. Los registros con error quedan en NULL y los puedo revisar.</p>
+          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code>CREATE OR REPLACE FILE FORMAT ff_csv
+  TYPE = CSV SKIP_HEADER = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"';
+
+CREATE OR REPLACE STAGE stg_ventas FILE_FORMAT = ff_csv;
+-- Desde SnowSQL:  PUT file://ventas.csv @stg_ventas;
+
+CREATE OR REPLACE TABLE bronze_ventas
+  (id_venta STRING, fecha STRING, pais STRING, monto STRING);
+
+COPY INTO bronze_ventas FROM @stg_ventas ON_ERROR = 'CONTINUE';
+
+CREATE OR REPLACE TABLE silver_ventas AS
+SELECT DISTINCT
+  id_venta,
+  TRY_TO_DATE(fecha)           AS fecha,
+  pais,
+  TRY_TO_NUMBER(monto, 18, 2)  AS monto
+FROM bronze_ventas
+WHERE id_venta IS NOT NULL;</code></pre>
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>COPY INTO devuelve una fila por archivo con rows_loaded y errors_seen.
+SELECT COUNT(*) FROM silver_ventas;  -- menos filas que bronze_ventas</code></pre><p data-i18n="lab_snowload_outnote">Revisa errors_seen: si no es cero, mira cuáles filas fallaron antes de confiar en la tabla.</p>
+          <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_snowload_errors"><li>Usar ON_ERROR = 'CONTINUE' y no revisar cuántos errores hubo.</li><li>Cargar directo con tipos estrictos: una fecha mala detiene toda la carga.</li><li>Olvidar el SKIP_HEADER y cargar el encabezado como dato.</li></ul>
+          <div class="f-foot">
+            <div><h4 data-i18n="fl_refs">Referencias</h4><ul class="refs"><li><a href="https://docs.snowflake.com/en/sql-reference/sql/copy-into-table" target="_blank" rel="noopener">COPY INTO table (Snowflake docs)</a></li><li><a href="https://docs.snowflake.com/en/user-guide/data-load-overview" target="_blank" rel="noopener">Overview of data loading (Snowflake docs)</a></li></ul></div>
+            <a class="btn ghost" href="https://github.com/MariaCatalinaGarciaCanas" target="_blank" rel="noopener" data-i18n="fl_repo">Más en mi GitHub</a>
+          </div>
+        </article>
+
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-medal" aria-labelledby="tab-medal" hidden>
+        <article class="block ficha" aria-labelledby="fh-medal">
+          <header><span class="em">🏅</span><h3 id="fh-medal" data-i18n="lab_medal_title">Arquitectura Medallion en Fabric</h3></header>
+          <p class="lvl"><span class="sk work" data-i18n="lab_medal_level">Lo uso en mi trabajo</span></p>
+          <div class="f-grid">
+            <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_medal_prob">Un archivo crudo trae duplicados, fechas como texto y montos mal escritos. Si lo conectas directo a un reporte, cada cifra queda en duda.</p></section>
+            <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_medal_concepts"><li><b>Bronze:</b> el dato tal como llegó, sin arreglar. Es tu respaldo.</li><li><b>Silver:</b> limpio, con tipos correctos y sin duplicados.</li><li><b>Gold:</b> agregado y listo para el negocio o para Power BI.</li><li>En Fabric las tres capas suelen ser tablas Delta en un Lakehouse.</li></ul></section>
+          </div>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>CSV / API  →  BRONZE (crudo)  →  SILVER (limpio)  →  GOLD (agregado)  →  Power BI
+                  append       reglas de calidad     reglas de negocio</code></pre>
+          <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_medal_example">Ventas en CSV con id_venta repetido y monto como texto. Bronze lo guarda igual, Silver lo corrige y Gold suma las ventas por día y país.</p>
+          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code># Notebook de Fabric (PySpark). Ejemplo didáctico.
+from pyspark.sql import functions as F
+
+# BRONZE: guardar tal cual llega
+raw = spark.read.option("header", True).csv("Files/ventas.csv")
+raw.write.mode("append").format("delta").saveAsTable("bronze_ventas")
+
+# SILVER: tipos, nulos y duplicados
+silver = (spark.table("bronze_ventas")
+    .filter(F.col("id_venta").isNotNull())
+    .dropDuplicates(["id_venta"])
+    .withColumn("fecha", F.to_date("fecha"))
+    .withColumn("monto", F.col("monto").cast("decimal(18,2)")))
+silver.write.mode("overwrite").format("delta").saveAsTable("silver_ventas")
+
+# GOLD: lo que consume el negocio
+gold = silver.groupBy("fecha", "pais").agg(F.sum("monto").alias("ventas"))
+gold.write.mode("overwrite").format("delta").saveAsTable("gold_ventas_dia_pais")</code></pre>
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>bronze_ventas : 1.000 filas (con duplicados)
+silver_ventas : 962 filas (sin duplicados ni nulos)
+gold_ventas_dia_pais : 1 fila por fecha y país</code></pre><p data-i18n="lab_medal_outnote">Las cifras son de ejemplo: lo importante es que Silver tenga menos filas que Bronze y que puedas explicar la diferencia.</p>
+          <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_medal_errors"><li>Limpiar los datos en Bronze: pierdes la copia original.</li><li>Sobrescribir Bronze en cada carga: pierdes el historial.</li><li>No definir la llave única antes de quitar duplicados.</li><li>Meter reglas de negocio en Silver en lugar de Gold.</li></ul>
+          <div class="f-foot">
+            <div><h4 data-i18n="fl_refs">Referencias</h4><ul class="refs"><li><a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture" target="_blank" rel="noopener">Medallion lakehouse architecture (Microsoft Learn)</a></li><li><a href="https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables" target="_blank" rel="noopener">Delta Lake tables in Fabric (Microsoft Learn)</a></li></ul></div>
+            <a class="btn ghost" href="https://github.com/MariaCatalinaGarciaCanas" target="_blank" rel="noopener" data-i18n="fl_repo">Más en mi GitHub</a>
+          </div>
+        </article>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-sqlpy" aria-labelledby="tab-sqlpy" hidden>
+        <article class="block ficha" aria-labelledby="fh-sqlpy">
+          <header><span class="em">🐍</span><h3 id="fh-sqlpy" data-i18n="lab_sqlpy_title">SQL y Python juntos</h3></header>
+          <p class="lvl"><span class="sk work" data-i18n="lab_sqlpy_level">Lo uso en mi trabajo</span></p>
+          <div class="f-grid">
+            <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_sqlpy_prob">SQL es excelente para filtrar y agregar, y Python para automatizar y revisar. Casi siempre los necesitas juntos.</p></section>
+            <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_sqlpy_concepts"><li>Deja que la base de datos haga el trabajo pesado (filtros y agregados).</li><li>Python recibe el resultado en un DataFrame para revisarlo, graficarlo o guardarlo.</li><li>Usa parámetros en las consultas, nunca texto pegado.</li></ul></section>
+          </div>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>Python --consulta SQL (con parámetros)--&gt; base de datos
+Python &lt;--------- DataFrame ---------------- resultado</code></pre>
+          <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_sqlpy_example">Con SQLite, que viene con Python, creo una tabla de ventas, la consulto con un parámetro y reviso el resultado en pandas. Funciona sin instalar nada más que pandas.</p>
+          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code>import sqlite3
+import pandas as pd
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE ventas (pais TEXT, monto REAL)")
+con.executemany("INSERT INTO ventas VALUES (?, ?)",
+                [("CO", 100), ("CO", 250), ("MX", 80)])
+
+df = pd.read_sql(
+    "SELECT pais, SUM(monto) AS total FROM ventas WHERE monto &gt; ? GROUP BY pais",
+    con, params=(90,))
+print(df)</code></pre>
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>  pais  total
+0   CO  350.0</code></pre><p data-i18n="lab_sqlpy_outnote">MX no aparece porque su única venta (80) no pasa el filtro monto > 90.</p>
+          <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_sqlpy_errors"><li>Armar la consulta con f-strings: abre la puerta a la inyección SQL.</li><li>Traer toda la tabla a pandas y filtrar allá, en vez de filtrar en SQL.</li><li>Olvidar cerrar la conexión o confirmar los cambios.</li></ul>
+          <div class="f-foot">
+            <div><h4 data-i18n="fl_refs">Referencias</h4><ul class="refs"><li><a href="https://docs.python.org/3/library/sqlite3.html" target="_blank" rel="noopener">sqlite3 (Python docs)</a></li><li><a href="https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html" target="_blank" rel="noopener">pandas.read_sql</a></li></ul></div>
+            <a class="btn ghost" href="https://github.com/MariaCatalinaGarciaCanas" target="_blank" rel="noopener" data-i18n="fl_repo">Más en mi GitHub</a>
+          </div>
+        </article>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-cloud" aria-labelledby="tab-cloud" hidden>
+        <article class="block ficha" aria-labelledby="fh-cloud">
+          <header><span class="em">☁️</span><h3 id="fh-cloud" data-i18n="lab_cloud_title">Nube: almacenamiento y permisos mínimos</h3></header>
+          <p class="lvl"><span class="sk learning" data-i18n="lab_cloud_level">En formación</span></p>
+          <div class="f-grid">
+            <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_cloud_prob">Los datos de un pipeline necesitan un lugar en la nube, y quien los lee no debería poder borrarlos ni ver todo.</p></section>
+            <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_cloud_concepts"><li><b>Cuenta de almacenamiento y contenedores:</b> una por proyecto, con un contenedor por capa (bronze, silver, gold).</li><li><b>Mínimo privilegio:</b> cada persona o servicio recibe solo el permiso que necesita.</li><li><b>Responsabilidad compartida:</b> el proveedor cuida la infraestructura, tú cuidas datos y accesos.</li></ul></section>
+          </div>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>Cuenta de almacenamiento
+ ├─ contenedor bronze   (escribe: pipeline)
+ ├─ contenedor silver   (escribe: pipeline)
+ └─ contenedor gold     (lee: analistas)</code></pre>
+          <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_cloud_example">Creo una cuenta con espacio de nombres jerárquico y le doy a un analista solo permiso de lectura sobre gold.</p>
+          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code># Azure CLI (reemplaza los valores entre &lt; &gt;)
+az storage account create -n &lt;cuenta&gt; -g rg-datos -l eastus \
+  --sku Standard_LRS --kind StorageV2 --enable-hierarchical-namespace true
+
+az storage container create --account-name &lt;cuenta&gt; -n gold --auth-mode login
+
+az role assignment create --assignee &lt;id-del-analista&gt; \
+  --role "Storage Blob Data Reader" \
+  --scope /subscriptions/&lt;sub&gt;/resourceGroups/rg-datos/providers/Microsoft.Storage/storageAccounts/&lt;cuenta&gt;</code></pre>
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>Cada comando devuelve un JSON con provisioningState: "Succeeded" o el rol asignado.</code></pre><p data-i18n="lab_cloud_outnote">Pruébalo en una suscripción de práctica y borra el grupo de recursos al terminar, para no pagar de más.</p>
+          <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_cloud_errors"><li>Dar el rol Owner o Contributor "para que funcione".</li><li>Dejar el acceso público abierto en un contenedor con datos.</li><li>Guardar llaves de acceso en el código en vez de usar identidades.</li></ul>
+          <div class="f-foot">
+            <div><h4 data-i18n="fl_refs">Referencias</h4><ul class="refs"><li><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview" target="_blank" rel="noopener">Storage account overview (Microsoft Learn)</a></li><li><a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility" target="_blank" rel="noopener">Shared responsibility in the cloud (Microsoft Learn)</a></li></ul></div>
+            <a class="btn ghost" href="https://github.com/MariaCatalinaGarciaCanas" target="_blank" rel="noopener" data-i18n="fl_repo">Más en mi GitHub</a>
+          </div>
+        </article>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-agent" aria-labelledby="tab-agent" hidden>
+        <article class="block ficha" aria-labelledby="fh-agentsec">
+          <header><span class="em">🛡️</span><h3 id="fh-agentsec" data-i18n="lab_agentsec_title">Agentes de IA: herramientas y permisos</h3></header>
+          <p class="lvl"><span class="sk learning" data-i18n="lab_agentsec_level">En formación</span></p>
+          <div class="f-grid">
+            <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_agentsec_prob">Un agente de IA no solo responde: ejecuta herramientas. Si alguien logra engañarlo con un texto, puede usar esas herramientas de forma peligrosa.</p></section>
+            <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_agentsec_concepts"><li><b>Inyección de prompts:</b> instrucciones escondidas en datos que el agente lee.</li><li><b>Agencia excesiva:</b> el agente tiene más herramientas o permisos de los que necesita.</li><li><b>Control:</b> lista de herramientas permitidas, solo lectura por defecto y aprobación humana para acciones que cambian cosas.</li></ul></section>
+          </div>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>Usuario / documento --&gt; AGENTE --&gt; [lista permitida] --&gt; herramienta
+                                  \--&gt; acción que cambia datos --&gt; aprobación humana</code></pre>
+          <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_agentsec_example">Mi agente solo puede consultar ventas. Si un texto le pide borrar una tabla, la herramienta no existe en la lista y la acción se bloquea.</p>
+          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code># Capa de control entre el modelo y las herramientas (esquema)
+PERMITIDAS = {
+    "consultar_ventas": {"solo_lectura": True},
+    "exportar_reporte": {"solo_lectura": False},   # cambia cosas
+}
+
+def ejecutar(nombre, args, aprobado_por_humano=False):
+    if nombre not in PERMITIDAS:
+        raise PermissionError(f"Herramienta no permitida: {nombre}")
+    if not PERMITIDAS[nombre]["solo_lectura"] and not aprobado_por_humano:
+        raise PermissionError("Requiere aprobación humana")
+    return HERRAMIENTAS[nombre](**args)</code></pre>
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>ejecutar("borrar_tabla", {})        -&gt; PermissionError: Herramienta no permitida: borrar_tabla
+ejecutar("exportar_reporte", {})   -&gt; PermissionError: Requiere aprobación humana</code></pre><p data-i18n="lab_agentsec_outnote">Es un esquema de la idea, no un agente completo. Mi proyecto de AI Security lo va a probar con ataques reales.</p>
+          <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_agentsec_errors"><li>Confiar en que el prompt del sistema "prohíbe" algo: se controla en el código, no solo en el texto.</li><li>Darle al agente una cuenta con permisos de administrador.</li><li>No registrar qué herramientas usó, ni con qué argumentos.</li></ul>
+          <div class="f-foot">
+            <div><h4 data-i18n="fl_refs">Referencias</h4><ul class="refs"><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Tool use with Claude (Anthropic docs)</a></li></ul></div>
+            <a class="btn ghost" href="https://github.com/MariaCatalinaGarciaCanas" target="_blank" rel="noopener" data-i18n="fl_repo">Más en mi GitHub</a>
+          </div>
+        </article>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-pbi" aria-labelledby="tab-pbi" hidden>
+        <article class="block" aria-labelledby="b-pbi">
+          <header><span class="em">📊</span><h3 id="b-pbi" data-i18n="b_pbi">Power BI <small>reportes y modelos</small></h3></header>
+          <p data-i18n="b_pbi_p">Lo uso en mi trabajo. Aquí van mis apuntes, empezando por la idea que más confunde al principio: el contexto de filtro.</p>
+          <div id="pbiLab"></div>
+          <p class="sub" data-i18n="key_cards">Conceptos clave</p>
+          <div class="cards" id="pbiCards"></div>
+        </article>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-dp" aria-labelledby="tab-dp" hidden>
+        <article class="block" aria-labelledby="b-dp">
+              <header><span class="em">🧱</span><h3 id="b-dp" data-i18n="b_dp">DP-700 <small>ingeniería de datos en Fabric</small></h3></header>
+              <p data-i18n="b_dp_p">Mi ruta hacia la certificación, explicada como la voy entendiendo. Empieza por el medallón y luego elige un tema: cada uno trae un laboratorio para tocar y tarjetas con analogías.</p>
+              <div class="lesson">
+                <h4 data-i18n="m_t">Medallón: del dato crudo al dato listo</h4>
+                <div class="seg" role="group" aria-label="Capa" data-i18n-aria="m_aria" id="segM">
+                  <button type="button" data-m="bronze" aria-pressed="true">Bronze</button>
+                  <button type="button" data-m="silver" aria-pressed="false">Silver</button>
+                  <button type="button" data-m="gold" aria-pressed="false">Gold</button>
+                </div>
+                <div class="code" id="mcode"></div>
+                <p class="why" id="mwhy"></p>
+              </div>
+              <p class="sub" data-i18n="dp_topics">Explora por tema</p>
+              <div class="seg topics" role="group" aria-label="Tema" data-i18n-aria="dp_topic_aria" id="dpTopics"></div>
+              <div id="dpLab"></div>
+              <p class="sub" data-i18n="dp_cards">Más conceptos de este tema</p>
+              <div class="cards" id="dpCards"></div>
+            </article>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-net" aria-labelledby="tab-net" hidden>
+        <article class="block" aria-labelledby="b-net">
+              <header><span class="em">🌐</span><h3 id="b-net" data-i18n="b_net">Redes <small>para gente de datos</small></h3></header>
+              <p data-i18n="b_net_p">Lo que aprendo en el tecnólogo de Gestión de Redes de Datos, contado desde lo que le sirve a quien trabaja con datos: por qué una conexión falla y cómo viaja la información.</p>
+              <div id="netLab"></div>
+              <p class="sub" data-i18n="key_cards">Conceptos clave</p>
+              <div class="cards" id="netCards"></div>
+            </article>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-git" aria-labelledby="tab-git" hidden>
+        <article class="block" aria-labelledby="b-git">
+              <header><span class="em">🌿</span><h3 id="b-git" data-i18n="b_git">Git y GitHub <small>guardar partida para tu código</small></h3></header>
+              <p data-i18n="b_git_p">Lo básico para no perder tu trabajo y para trabajar con otras personas.</p>
+              <div id="gitLab"></div>
+              <p class="sub" data-i18n="key_cards">Conceptos clave</p>
+              <div class="cards" id="gitCards"></div>
+            </article>
+
+        <article class="block ficha" aria-labelledby="fh-gitflow">
+          <header><span class="em">🌿</span><h3 id="fh-gitflow" data-i18n="lab_gitflow_title">Git desde la terminal: ramas y commits</h3></header>
+          <p class="lvl"><span class="sk applied" data-i18n="lab_gitflow_level">Lo he aplicado en proyectos</span></p>
+          <div class="f-grid">
+            <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_gitflow_prob">Cambias un archivo, algo se rompe y no sabes qué fue lo último que tocaste. Git guarda cada cambio con un mensaje para poder volver.</p></section>
+            <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_gitflow_concepts"><li><b>Commit:</b> una foto del proyecto con un mensaje que explica el cambio.</li><li><b>Rama:</b> una copia de trabajo para probar sin tocar lo que ya funciona.</li><li><b>Push:</b> sube tus commits a GitHub.</li></ul></section>
+          </div>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>main  ●────●────────────●  (merge)
+           \          /
+feature     ●────●───●   (tu rama)</code></pre>
+          <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_gitflow_example">Creo una rama para un cambio, reviso lo que voy a guardar, hago el commit y subo la rama a GitHub para abrir un pull request.</p>
+          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code>git status                       # qué cambió
+git switch -c feature/limpieza   # crear y entrar a una rama
+git add -p                       # elegir qué guardar, por partes
+git commit -m "Elimina duplicados en silver"
+git push -u origin feature/limpieza
+git log --oneline -5             # últimos commits</code></pre>
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>[feature/limpieza 3f2a9c1] Elimina duplicados en silver
+ 1 file changed, 4 insertions(+), 1 deletion(-)</code></pre><p data-i18n="lab_gitflow_outnote">El código de 7 caracteres (3f2a9c1) es distinto en cada commit.</p>
+          <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_gitflow_errors"><li>Hacer commit directo a main sin probar.</li><li>Mensajes como "cambios" o "fix": en un mes nadie sabrá qué fue.</li><li>Subir contraseñas o llaves: agrégalas al .gitignore antes del primer commit.</li></ul>
+          <div class="f-foot">
+            <div><h4 data-i18n="fl_refs">Referencias</h4><ul class="refs"><li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git (libro oficial)</a></li><li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches" target="_blank" rel="noopener">GitHub Docs: about branches</a></li></ul></div>
+            <a class="btn ghost" href="https://github.com/MariaCatalinaGarciaCanas" target="_blank" rel="noopener" data-i18n="fl_repo">Más en mi GitHub</a>
+          </div>
+        </article>
+
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-vs" aria-labelledby="tab-vs" hidden>
+        <article class="block" aria-labelledby="b-vs">
+              <header><span class="em">🧑‍💻</span><h3 id="b-vs" data-i18n="b_vs">IDEs <small>y Visual Studio Code</small></h3></header>
+              <p data-i18n="b_vs_p">El taller donde se escribe el código. Primero un recorrido por VS Code y luego las ideas que hay detrás.</p>
+              <div id="vsLab"></div>
+              <p class="sub" data-i18n="key_cards">Conceptos clave</p>
+              <div class="cards" id="vsCards"></div>
+            </article>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-ia" aria-labelledby="tab-ia" hidden>
+        <article class="block" aria-labelledby="b-ia">
+              <header><span class="em">🤖</span><h3 id="b-ia" data-i18n="b_ia">IA <small>fundamentos, ética y seguridad</small></h3></header>
+              <p data-i18n="b_ia_p">Lo que voy aprendiendo sobre IA, contado sin tecnicismos. Elige un tema: cada uno trae un laboratorio y tarjetas con analogías.</p>
+              <div class="seg topics" role="group" aria-label="Tema" data-i18n-aria="dp_topic_aria" id="iaTopics"></div>
+              <div id="iaLab"></div>
+              <p class="sub" data-i18n="dp_cards">Más conceptos de este tema</p>
+              <div class="cards" id="iaCards"></div>
+            </article>
+      </div>
+      <p class="tabs-note" data-i18n="tabs_note">Voy sumando lecciones a medida que estudio.</p>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ============ 7. FOOTER: ¿HABLAMOS? ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <img class="footer-photo" src="catalina-escritorio.jpg" width="112" height="112" loading="lazy" alt="Catalina sonriendo frente a su computador, con código en la pantalla" data-i18n-alt="foot_alt">
+    <h2 data-i18n="f_t">¿Hablamos?</h2>
+    <p data-i18n="f_p">Me encanta conocer gente que trabaja con datos, nube e IA.</p>
+    <a class="btn" href="https://www.linkedin.com/in/catacanass" target="_blank" rel="noopener" data-i18n="f_btn">Escríbeme en LinkedIn</a>
+    <p data-i18n="f_mail">o al correo <a href="mailto:catalinagarciaca@gmail.com">catalinagarciaca@gmail.com</a></p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
