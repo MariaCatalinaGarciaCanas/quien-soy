@@ -30,7 +30,7 @@
     <nav class="nav" id="nav" aria-label="Secciones" data-i18n-aria="nav_aria">
       <a href="index.html#proyectos" data-i18n="nav_proj">Proyectos</a>
       <a href="index.html#contenido-edu">YouTube</a>
-      <a href="index.html#camino" data-i18n="nav_path">Mi camino</a>
+      <a href="index.html#camino" data-i18n="nav_path">Trayectoria</a>
       <a href="#aprende" class="on" aria-current="page" data-i18n="nav_learn">Aprende</a>
     </nav>
     <div class="tools">
@@ -70,7 +70,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <h2 id="t-aprende" data-i18n="s_learn">Aprende conmigo</h2>
+          <h1 id="t-aprende" data-i18n="s_learn">Aprende conmigo</h1>
           <p class="lead" data-i18n="s_learn_l">Cada pestaña es un tema que estudio. Cada ficha trae el problema, los conceptos, un diagrama, un ejemplo con código, lo que deberías ver y los errores comunes.</p>
         </div>
       </div>
@@ -91,8 +91,9 @@
 
       <div class="tabpanel" role="tabpanel" id="panel-snow" aria-labelledby="tab-snow">
         <article class="block" aria-labelledby="b-snow" id="a-snow">
-              <header><span class="em snow">❄️</span><h3 id="b-snow" data-i18n="b_snow">Snowflake <small>datos en la nube</small></h3></header>
-              <p data-i18n="b_snow_p">Lo uso a diario en el trabajo. Aquí van mis apuntes.</p>
+              <header><span class="em snow">❄️</span><h2 class="solo-lectores" data-i18n="notes_h">Mis apuntes y laboratorios</h2>
+              <h3 id="b-snow" data-i18n="b_snow">Snowflake <small>datos en la nube</small></h3></header>
+              <p data-i18n="b_snow_p">Lo uso en mi trabajo. Aquí van mis apuntes.</p>
               <div class="lesson">
                 <h4 data-i18n="g_t">Granularidad: ¿cuánto detalle tiene cada fila?</h4>
                 <div class="seg" role="group" aria-label="Nivel de detalle" data-i18n-aria="g_aria" id="segG">
@@ -138,7 +139,7 @@ SELECT DISTINCT
   TRY_TO_NUMBER(monto, 18, 2)  AS monto
 FROM bronze_ventas
 WHERE id_venta IS NOT NULL;</code></pre></details>
-          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>COPY INTO devuelve una fila por archivo con rows_loaded y errors_seen.
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code data-i18n="code_out1">COPY INTO devuelve una fila por archivo con rows_loaded y errors_seen.
 SELECT COUNT(*) FROM silver_ventas;  -- menos filas que bronze_ventas</code></pre><p data-i18n="lab_snowload_outnote">Revisa errors_seen: si no es cero, mira cuáles filas fallaron antes de confiar en la tabla.</p>
           <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_snowload_errors"><li>Usar ON_ERROR = 'CONTINUE' y no revisar cuántos errores hubo.</li><li>Cargar directo con tipos estrictos: una fecha mala detiene toda la carga.</li><li>Olvidar el SKIP_HEADER y cargar el encabezado como dato.</li></ul>
           <div class="f-foot">
@@ -176,7 +177,7 @@ silver.write.mode("overwrite").format("delta").saveAsTable("silver_ventas")
 # GOLD: lo que consume el negocio
 gold = silver.groupBy("fecha", "pais").agg(F.sum("monto").alias("ventas"))
 gold.write.mode("overwrite").format("delta").saveAsTable("gold_ventas_dia_pais")</code></pre></details>
-          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>bronze_ventas : 1.000 filas (con duplicados)
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code data-i18n="code_out2">bronze_ventas : 1.000 filas (con duplicados)
 silver_ventas : 962 filas (sin duplicados ni nulos)
 gold_ventas_dia_pais : 1 fila por fecha y país</code></pre><p data-i18n="lab_medal_outnote">Las cifras son de ejemplo: lo importante es que Silver tenga menos filas que Bronze y que puedas explicar la diferencia.</p>
           <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_medal_errors"><li>Limpiar los datos en Bronze: pierdes la copia original.</li><li>Sobrescribir Bronze en cada carga: pierdes el historial.</li><li>No definir la llave única antes de quitar duplicados.</li><li>Meter reglas de negocio en Silver en lugar de Gold.</li></ul>
@@ -254,7 +255,7 @@ az role assignment create --assignee &lt;id-del-analista&gt; \
           </div>
           <h4 data-i18n="fl_diagram">Diagrama</h4><div class="dibujo"><div class="fila"><div class="nodo "><b data-i18n="dg27">Usuario o documento</b></div><div class="flecha"><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg29">Agente</b></div><div class="flecha"><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg31">Lista permitida</b></div><div class="flecha"><i aria-hidden="true">→</i></div><div class="pila"><div class="nodo "><b data-i18n="dg33">Herramienta</b></div><div class="nodo gd"><b data-i18n="dg34">¿Cambia datos? Aprueba una persona</b></div></div></div></div>
           <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_agentsec_example">Mi agente solo puede consultar ventas. Si un texto le pide borrar una tabla, la herramienta no existe en la lista y la acción se bloquea.</p>
-          <details class="ver"><summary data-i18n="see_code">Ver el código</summary><pre class="code" tabindex="0"><code># Capa de control entre el modelo y las herramientas (esquema)
+          <details class="ver"><summary data-i18n="see_code">Ver el código</summary><pre class="code" tabindex="0"><code data-i18n="code_out3"># Capa de control entre el modelo y las herramientas (esquema)
 PERMITIDAS = {
     "consultar_ventas": {"solo_lectura": True},
     "exportar_reporte": {"solo_lectura": False},   # cambia cosas
@@ -266,7 +267,7 @@ def ejecutar(nombre, args, aprobado_por_humano=False):
     if not PERMITIDAS[nombre]["solo_lectura"] and not aprobado_por_humano:
         raise PermissionError("Requiere aprobación humana")
     return HERRAMIENTAS[nombre](**args)</code></pre></details>
-          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>ejecutar("borrar_tabla", {})        -&gt; PermissionError: Herramienta no permitida: borrar_tabla
+          <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code data-i18n="code_out4">ejecutar("borrar_tabla", {})        -&gt; PermissionError: Herramienta no permitida: borrar_tabla
 ejecutar("exportar_reporte", {})   -&gt; PermissionError: Requiere aprobación humana</code></pre><p data-i18n="lab_agentsec_outnote">Es un esquema de la idea, no un agente completo. Mi proyecto de AI Security lo va a probar con ataques reales.</p>
           <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_agentsec_errors"><li>Confiar en que el prompt del sistema "prohíbe" algo: se controla en el código, no solo en el texto.</li><li>Darle al agente una cuenta con permisos de administrador.</li><li>No registrar qué herramientas usó, ni con qué argumentos.</li></ul>
           <div class="f-foot">

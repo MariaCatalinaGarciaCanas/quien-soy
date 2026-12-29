@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demostración con datos inventados: qué equipo de una planta revisar primero según espesores, corrosión y riesgo.">
+<meta property="og:title" content="Tablero de inspección (demo) · Catalina García">
 <title>Tablero de inspección (demo) · Catalina García</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#faf7ff;--card:#fff;--line:#e4dcf7;--ink:#241a3d;--soft:#52487a;--violet:#6d28d9;--hi:#b91c1c;--mid:#b45309;--low:#047857}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -18,7 +21,7 @@ button.all{margin-top:10px;border:1px solid var(--line);background:var(--card);b
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><main>
 <p><a href="index.html#proyectos" id="back"></a></p>
-<h1 id="h"></h1><p id="sub"></p><p class="note" id="note"></p>
+<h1 id="h">Tablero de inspección de demostración</h1><p id="sub"></p><p class="note" id="note"></p>
 <div class="k" id="k"></div>
 <div class="two"><section class="box"><h2 id="mh"></h2><div class="mx" id="mx"></div><p id="axes" style="font-size:.85rem;color:var(--soft)"></p><button class="all" id="all" type="button"></button></section>
 <section class="box"><h2 id="th" aria-live="polite"></h2><div class="scroll"><table><thead id="hd"></thead><tbody id="tb"></tbody></table></div></section></div>

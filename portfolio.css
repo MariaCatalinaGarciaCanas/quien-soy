@@ -394,3 +394,36 @@ button{font:inherit; color:inherit}
 }
 
 .more{margin-top:18px; color:var(--soft); font-size:.95rem}
+
+/* ---------- v2: portada orientada a empleo ---------- */
+.role{font-weight:700; color:var(--violet); margin:0 0 10px; max-width:46ch}
+.hero h1{font-size:clamp(2rem,4.2vw,3.4rem)!important; line-height:1.08!important; max-width:16ch}
+.sub-h{margin:44px 0 14px; font-size:1.25rem}
+.jobs{list-style:none; margin:0 0 8px; padding:0}
+.jobs li{display:grid; grid-template-columns:170px 1fr; gap:16px; padding:14px 0; border-top:1px solid var(--line)}
+.jobs p{margin:4px 0 0}
+.jw{font-weight:700; color:var(--violet); font-size:.9rem}
+.jo{display:inline-block; margin-left:8px; opacity:.75}
+.arch{font-size:.9rem; font-weight:700; border:1px dashed var(--line); border-radius:10px; padding:8px 12px}
+.inv-note{font-size:.92rem}
+#formacion .kit{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+#formacion .kit{margin-top:28px}
+.more a,.about-links .chip{display:inline-block; min-height:32px; line-height:32px}
+@media (max-width:640px){.jobs li{grid-template-columns:1fr; gap:2px}.jo{display:block; margin:0}}
+
+/* v2.1: ruta plegable y móvil más corto */
+#ruta-det>summary{cursor:pointer; min-height:44px; border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin:28px 0 12px; font-size:1.1rem}
+@media (max-width:700px){
+ .hero-text{padding:20px 0 0!important}
+ .hero h1{font-size:1.9rem!important}
+ .hero .stack{margin-top:12px; font-size:1rem}
+ .hero-figure{width:min(230px,62%)!important}
+ .hero-name{bottom:8%!important}
+ .hero-side{padding-bottom:12px!important}
+ .lens{aspect-ratio:4/3}
+ .lens img{object-position:50% 20%}
+ .jobs li{padding:10px 0}
+}
+
+.lang span{opacity:1!important; color:var(--soft)} .lang span.on{color:var(--lav); text-decoration:underline; text-underline-offset:3px}
+.solo-lectores{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}

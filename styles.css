@@ -415,3 +415,9 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; backgro
 .ver summary{cursor:pointer; display:inline-block; font-weight:700; border:2px solid var(--violet); color:var(--violet); border-radius:999px; padding:6px 18px}
 .ver[open] summary{margin-bottom:10px}
 @media (max-width:560px){.fila{flex-direction:column; align-items:stretch}.flecha i{transform:rotate(90deg)}}
+.sec-head h1{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+
+@media (max-width:420px){.nav a{padding:6px 9px; font-size:.88rem}}
+
+.lang span{opacity:1!important; color:var(--soft)} .lang span.on{color:var(--lav); text-decoration:underline; text-underline-offset:3px}
+.solo-lectores{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
