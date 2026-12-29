@@ -396,3 +396,22 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; backgro
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
   .spark{display:none}
 }
+
+/* ---------- Aprende: pestañas, dibujos, analogía y código plegable ---------- */
+.tabs{flex-wrap:wrap; overflow:visible; -webkit-mask-image:none!important; mask-image:none!important; padding-right:2px!important}
+.dibujo{background:var(--bg); border:1px dashed var(--line); border-radius:16px; padding:16px}
+.fila{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.nodo{background:var(--card); border:2px solid var(--violet); border-radius:12px; padding:8px 12px; text-align:center; font-size:.9rem}
+.nodo b{display:block}.nodo small{display:block; font-weight:600; color:var(--soft); font-size:.76rem}
+.nodo.bz{border-color:#b45309}.nodo.sv{border-color:#64748b}.nodo.gd{border-color:#ca8a04}
+.pila{display:grid; gap:6px}
+.flecha{display:flex; flex-direction:column; align-items:center; color:var(--violet); line-height:1.1}
+.flecha small{font-size:.72rem; font-weight:700; color:var(--soft); max-width:110px; text-align:center}
+.flecha i{font-style:normal; font-size:1.5rem}
+.analogia{background:var(--bg); border-left:6px solid var(--violet); border-radius:0 16px 16px 0; padding:14px 18px; margin:14px 0}
+.analogia ol{margin:8px 0; padding-left:20px}.analogia li+li{margin-top:6px}
+.analogia a{font-weight:700}
+.ver{margin-top:16px}
+.ver summary{cursor:pointer; display:inline-block; font-weight:700; border:2px solid var(--violet); color:var(--violet); border-radius:999px; padding:6px 18px}
+.ver[open] summary{margin-bottom:10px}
+@media (max-width:560px){.fila{flex-direction:column; align-items:stretch}.flecha i{transform:rotate(90deg)}}

@@ -112,13 +112,14 @@
         <article class="block ficha" aria-labelledby="fh-snowload">
           <header><span class="em">❄️</span><h3 id="fh-snowload" data-i18n="lab_snowload_title">Cargar un CSV a Snowflake y limpiarlo</h3></header>
           <p class="lvl"><span class="sk work" data-i18n="lab_snowload_level">Lo uso en mi trabajo</span></p>
+          <div class="analogia"><h4 data-i18n="an_t">🚪 Piénsalo como en Monsters, Inc.</h4><ol><li data-i18n="an_1"><b>El stage es la bodega de puertas.</b> El archivo llega y espera ahí; todavía no lo usa nadie.</li><li data-i18n="an_2"><b>COPY INTO es la banda que lleva las puertas al piso de sustos.</b> Ahí el dato ya está en una tabla.</li><li data-i18n="an_3"><b>Una puerta dañada no apaga la fábrica.</b> Se aparta para revisarla: así funcionan ON_ERROR = CONTINUE y TRY_TO.</li><li data-i18n="an_4"><b>Silver es el piso con solo puertas revisadas.</b> De ahí salen las cifras en las que puedes confiar.</li></ol><a href="https://www.youtube.com/watch?v=cbdaSGM4sCs" target="_blank" rel="noopener" data-i18n="an_v">▶ Mi video: cómo cobra Snowflake, con Monsters, Inc.</a></div>
           <div class="f-grid">
             <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_snowload_prob">Tienes un CSV en tu computador y necesitas una tabla confiable en Snowflake, sin que un valor malo detenga toda la carga.</p></section>
             <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_snowload_concepts"><li><b>Stage:</b> un lugar donde Snowflake recibe archivos antes de cargarlos.</li><li><b>COPY INTO:</b> el comando que mueve el archivo del stage a una tabla.</li><li><b>TRY_TO_*:</b> convierten tipos y devuelven NULL si falla, en vez de romper la consulta.</li></ul></section>
           </div>
-          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>CSV local --PUT--&gt; STAGE --COPY INTO--&gt; tabla bronze --CREATE TABLE AS--&gt; tabla silver</code></pre>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><div class="dibujo"><div class="fila"><div class="nodo "><b data-i18n="dg1">CSV en tu computador</b></div><div class="flecha"><small data-i18n="dg2">PUT</small><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg3">STAGE</b></div><div class="flecha"><small data-i18n="dg4">COPY INTO</small><i aria-hidden="true">→</i></div><div class="nodo bz"><b data-i18n="dg5">Tabla bronze</b></div><div class="flecha"><small data-i18n="dg6">CREATE TABLE AS</small><i aria-hidden="true">→</i></div><div class="nodo sv"><b data-i18n="dg7">Tabla silver</b></div></div></div>
           <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_snowload_example">Cargo todo como texto a una tabla bronze y convierto fechas y montos en la tabla silver. Los registros con error quedan en NULL y los puedo revisar.</p>
-          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code>CREATE OR REPLACE FILE FORMAT ff_csv
+          <details class="ver"><summary data-i18n="see_code">Ver el código</summary><pre class="code" tabindex="0"><code>CREATE OR REPLACE FILE FORMAT ff_csv
   TYPE = CSV SKIP_HEADER = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"';
 
 CREATE OR REPLACE STAGE stg_ventas FILE_FORMAT = ff_csv;
@@ -136,7 +137,7 @@ SELECT DISTINCT
   pais,
   TRY_TO_NUMBER(monto, 18, 2)  AS monto
 FROM bronze_ventas
-WHERE id_venta IS NOT NULL;</code></pre>
+WHERE id_venta IS NOT NULL;</code></pre></details>
           <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>COPY INTO devuelve una fila por archivo con rows_loaded y errors_seen.
 SELECT COUNT(*) FROM silver_ventas;  -- menos filas que bronze_ventas</code></pre><p data-i18n="lab_snowload_outnote">Revisa errors_seen: si no es cero, mira cuáles filas fallaron antes de confiar en la tabla.</p>
           <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_snowload_errors"><li>Usar ON_ERROR = 'CONTINUE' y no revisar cuántos errores hubo.</li><li>Cargar directo con tipos estrictos: una fecha mala detiene toda la carga.</li><li>Olvidar el SKIP_HEADER y cargar el encabezado como dato.</li></ul>
@@ -155,10 +156,9 @@ SELECT COUNT(*) FROM silver_ventas;  -- menos filas que bronze_ventas</code></pr
             <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_medal_prob">Un archivo crudo trae duplicados, fechas como texto y montos mal escritos. Si lo conectas directo a un reporte, cada cifra queda en duda.</p></section>
             <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_medal_concepts"><li><b>Bronze:</b> el dato tal como llegó, sin arreglar. Es tu respaldo.</li><li><b>Silver:</b> limpio, con tipos correctos y sin duplicados.</li><li><b>Gold:</b> agregado y listo para el negocio o para Power BI.</li><li>En Fabric las tres capas suelen ser tablas Delta en un Lakehouse.</li></ul></section>
           </div>
-          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>CSV / API  →  BRONZE (crudo)  →  SILVER (limpio)  →  GOLD (agregado)  →  Power BI
-                  append       reglas de calidad     reglas de negocio</code></pre>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><div class="dibujo"><div class="fila"><div class="nodo "><b data-i18n="dg8">CSV / API</b></div><div class="flecha"><small data-i18n="dg9">append</small><i aria-hidden="true">→</i></div><div class="nodo bz"><b data-i18n="dg10">BRONZE<small>crudo</small></b></div><div class="flecha"><small data-i18n="dg11">calidad</small><i aria-hidden="true">→</i></div><div class="nodo sv"><b data-i18n="dg12">SILVER<small>limpio</small></b></div><div class="flecha"><small data-i18n="dg13">negocio</small><i aria-hidden="true">→</i></div><div class="nodo gd"><b data-i18n="dg14">GOLD<small>agregado</small></b></div><div class="flecha"><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg16">Power BI</b></div></div></div>
           <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_medal_example">Ventas en CSV con id_venta repetido y monto como texto. Bronze lo guarda igual, Silver lo corrige y Gold suma las ventas por día y país.</p>
-          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code># Notebook de Fabric (PySpark). Ejemplo didáctico.
+          <details class="ver"><summary data-i18n="see_code">Ver el código</summary><pre class="code" tabindex="0"><code># Notebook de Fabric (PySpark). Ejemplo didáctico.
 from pyspark.sql import functions as F
 
 # BRONZE: guardar tal cual llega
@@ -175,7 +175,7 @@ silver.write.mode("overwrite").format("delta").saveAsTable("silver_ventas")
 
 # GOLD: lo que consume el negocio
 gold = silver.groupBy("fecha", "pais").agg(F.sum("monto").alias("ventas"))
-gold.write.mode("overwrite").format("delta").saveAsTable("gold_ventas_dia_pais")</code></pre>
+gold.write.mode("overwrite").format("delta").saveAsTable("gold_ventas_dia_pais")</code></pre></details>
           <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>bronze_ventas : 1.000 filas (con duplicados)
 silver_ventas : 962 filas (sin duplicados ni nulos)
 gold_ventas_dia_pais : 1 fila por fecha y país</code></pre><p data-i18n="lab_medal_outnote">Las cifras son de ejemplo: lo importante es que Silver tenga menos filas que Bronze y que puedas explicar la diferencia.</p>
@@ -194,10 +194,9 @@ gold_ventas_dia_pais : 1 fila por fecha y país</code></pre><p data-i18n="lab_me
             <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_sqlpy_prob">SQL es excelente para filtrar y agregar, y Python para automatizar y revisar. Casi siempre los necesitas juntos.</p></section>
             <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_sqlpy_concepts"><li>Deja que la base de datos haga el trabajo pesado (filtros y agregados).</li><li>Python recibe el resultado en un DataFrame para revisarlo, graficarlo o guardarlo.</li><li>Usa parámetros en las consultas, nunca texto pegado.</li></ul></section>
           </div>
-          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>Python --consulta SQL (con parámetros)--&gt; base de datos
-Python &lt;--------- DataFrame ---------------- resultado</code></pre>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><div class="dibujo"><div class="fila"><div class="nodo "><b data-i18n="dg17">Python</b></div><div class="flecha"><small data-i18n="dg18">consulta SQL con parámetros</small><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg19">Base de datos</b></div><div class="flecha"><small data-i18n="dg20">resultado</small><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg21">DataFrame en Python</b></div></div></div>
           <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_sqlpy_example">Con SQLite, que viene con Python, creo una tabla de ventas, la consulto con un parámetro y reviso el resultado en pandas. Funciona sin instalar nada más que pandas.</p>
-          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code>import sqlite3
+          <details class="ver"><summary data-i18n="see_code">Ver el código</summary><pre class="code" tabindex="0"><code>import sqlite3
 import pandas as pd
 
 con = sqlite3.connect(":memory:")
@@ -208,7 +207,7 @@ con.executemany("INSERT INTO ventas VALUES (?, ?)",
 df = pd.read_sql(
     "SELECT pais, SUM(monto) AS total FROM ventas WHERE monto &gt; ? GROUP BY pais",
     con, params=(90,))
-print(df)</code></pre>
+print(df)</code></pre></details>
           <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>  pais  total
 0   CO  350.0</code></pre><p data-i18n="lab_sqlpy_outnote">MX no aparece porque su única venta (80) no pasa el filtro monto > 90.</p>
           <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_sqlpy_errors"><li>Armar la consulta con f-strings: abre la puerta a la inyección SQL.</li><li>Traer toda la tabla a pandas y filtrar allá, en vez de filtrar en SQL.</li><li>Olvidar cerrar la conexión o confirmar los cambios.</li></ul>
@@ -226,12 +225,9 @@ print(df)</code></pre>
             <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_cloud_prob">Los datos de un pipeline necesitan un lugar en la nube, y quien los lee no debería poder borrarlos ni ver todo.</p></section>
             <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_cloud_concepts"><li><b>Cuenta de almacenamiento y contenedores:</b> una por proyecto, con un contenedor por capa (bronze, silver, gold).</li><li><b>Mínimo privilegio:</b> cada persona o servicio recibe solo el permiso que necesita.</li><li><b>Responsabilidad compartida:</b> el proveedor cuida la infraestructura, tú cuidas datos y accesos.</li></ul></section>
           </div>
-          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>Cuenta de almacenamiento
- ├─ contenedor bronze   (escribe: pipeline)
- ├─ contenedor silver   (escribe: pipeline)
- └─ contenedor gold     (lee: analistas)</code></pre>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><div class="dibujo"><div class="fila"><div class="nodo "><b data-i18n="dg22">Cuenta de almacenamiento</b></div><div class="flecha"><i aria-hidden="true">→</i></div><div class="pila"><div class="nodo bz"><b data-i18n="dg24">bronze<small>escribe: pipeline</small></b></div><div class="nodo sv"><b data-i18n="dg25">silver<small>escribe: pipeline</small></b></div><div class="nodo gd"><b data-i18n="dg26">gold<small>lee: analistas</small></b></div></div></div></div>
           <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_cloud_example">Creo una cuenta con espacio de nombres jerárquico y le doy a un analista solo permiso de lectura sobre gold.</p>
-          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code># Azure CLI (reemplaza los valores entre &lt; &gt;)
+          <details class="ver"><summary data-i18n="see_code">Ver el código</summary><pre class="code" tabindex="0"><code># Azure CLI (reemplaza los valores entre &lt; &gt;)
 az storage account create -n &lt;cuenta&gt; -g rg-datos -l eastus \
   --sku Standard_LRS --kind StorageV2 --enable-hierarchical-namespace true
 
@@ -239,7 +235,7 @@ az storage container create --account-name &lt;cuenta&gt; -n gold --auth-mode lo
 
 az role assignment create --assignee &lt;id-del-analista&gt; \
   --role "Storage Blob Data Reader" \
-  --scope /subscriptions/&lt;sub&gt;/resourceGroups/rg-datos/providers/Microsoft.Storage/storageAccounts/&lt;cuenta&gt;</code></pre>
+  --scope /subscriptions/&lt;sub&gt;/resourceGroups/rg-datos/providers/Microsoft.Storage/storageAccounts/&lt;cuenta&gt;</code></pre></details>
           <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>Cada comando devuelve un JSON con provisioningState: "Succeeded" o el rol asignado.</code></pre><p data-i18n="lab_cloud_outnote">Pruébalo en una suscripción de práctica y borra el grupo de recursos al terminar, para no pagar de más.</p>
           <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_cloud_errors"><li>Dar el rol Owner o Contributor "para que funcione".</li><li>Dejar el acceso público abierto en un contenedor con datos.</li><li>Guardar llaves de acceso en el código en vez de usar identidades.</li></ul>
           <div class="f-foot">
@@ -256,10 +252,9 @@ az role assignment create --assignee &lt;id-del-analista&gt; \
             <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_agentsec_prob">Un agente de IA no solo responde: ejecuta herramientas. Si alguien logra engañarlo con un texto, puede usar esas herramientas de forma peligrosa.</p></section>
             <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_agentsec_concepts"><li><b>Inyección de prompts:</b> instrucciones escondidas en datos que el agente lee.</li><li><b>Agencia excesiva:</b> el agente tiene más herramientas o permisos de los que necesita.</li><li><b>Control:</b> lista de herramientas permitidas, solo lectura por defecto y aprobación humana para acciones que cambian cosas.</li></ul></section>
           </div>
-          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>Usuario / documento --&gt; AGENTE --&gt; [lista permitida] --&gt; herramienta
-                                  \--&gt; acción que cambia datos --&gt; aprobación humana</code></pre>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><div class="dibujo"><div class="fila"><div class="nodo "><b data-i18n="dg27">Usuario o documento</b></div><div class="flecha"><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg29">Agente</b></div><div class="flecha"><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg31">Lista permitida</b></div><div class="flecha"><i aria-hidden="true">→</i></div><div class="pila"><div class="nodo "><b data-i18n="dg33">Herramienta</b></div><div class="nodo gd"><b data-i18n="dg34">¿Cambia datos? Aprueba una persona</b></div></div></div></div>
           <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_agentsec_example">Mi agente solo puede consultar ventas. Si un texto le pide borrar una tabla, la herramienta no existe en la lista y la acción se bloquea.</p>
-          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code># Capa de control entre el modelo y las herramientas (esquema)
+          <details class="ver"><summary data-i18n="see_code">Ver el código</summary><pre class="code" tabindex="0"><code># Capa de control entre el modelo y las herramientas (esquema)
 PERMITIDAS = {
     "consultar_ventas": {"solo_lectura": True},
     "exportar_reporte": {"solo_lectura": False},   # cambia cosas
@@ -270,7 +265,7 @@ def ejecutar(nombre, args, aprobado_por_humano=False):
         raise PermissionError(f"Herramienta no permitida: {nombre}")
     if not PERMITIDAS[nombre]["solo_lectura"] and not aprobado_por_humano:
         raise PermissionError("Requiere aprobación humana")
-    return HERRAMIENTAS[nombre](**args)</code></pre>
+    return HERRAMIENTAS[nombre](**args)</code></pre></details>
           <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>ejecutar("borrar_tabla", {})        -&gt; PermissionError: Herramienta no permitida: borrar_tabla
 ejecutar("exportar_reporte", {})   -&gt; PermissionError: Requiere aprobación humana</code></pre><p data-i18n="lab_agentsec_outnote">Es un esquema de la idea, no un agente completo. Mi proyecto de AI Security lo va a probar con ataques reales.</p>
           <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_agentsec_errors"><li>Confiar en que el prompt del sistema "prohíbe" algo: se controla en el código, no solo en el texto.</li><li>Darle al agente una cuenta con permisos de administrador.</li><li>No registrar qué herramientas usó, ni con qué argumentos.</li></ul>
@@ -335,16 +330,14 @@ ejecutar("exportar_reporte", {})   -&gt; PermissionError: Requiere aprobación h
             <section><h4 data-i18n="f_prob">Problema</h4><p data-i18n="lab_gitflow_prob">Cambias un archivo, algo se rompe y no sabes qué fue lo último que tocaste. Git guarda cada cambio con un mensaje para poder volver.</p></section>
             <section><h4 data-i18n="fl_concepts">Conceptos</h4><ul data-i18n="lab_gitflow_concepts"><li><b>Commit:</b> una foto del proyecto con un mensaje que explica el cambio.</li><li><b>Rama:</b> una copia de trabajo para probar sin tocar lo que ya funciona.</li><li><b>Push:</b> sube tus commits a GitHub.</li></ul></section>
           </div>
-          <h4 data-i18n="fl_diagram">Diagrama</h4><pre class="diagram" tabindex="0" aria-label="Diagrama"><code>main  ●────●────────────●  (merge)
-           \          /
-feature     ●────●───●   (tu rama)</code></pre>
+          <h4 data-i18n="fl_diagram">Diagrama</h4><div class="dibujo"><div class="fila"><div class="nodo "><b data-i18n="dg35">main</b></div><div class="flecha"><small data-i18n="dg36">crear rama</small><i aria-hidden="true">→</i></div><div class="nodo sv"><b data-i18n="dg37">Tu rama<small>commits</small></b></div><div class="flecha"><small data-i18n="dg38">merge</small><i aria-hidden="true">→</i></div><div class="nodo "><b data-i18n="dg39">main con tus cambios</b></div></div></div>
           <h4 data-i18n="fl_example">Ejemplo</h4><p data-i18n="lab_gitflow_example">Creo una rama para un cambio, reviso lo que voy a guardar, hago el commit y subo la rama a GitHub para abrir un pull request.</p>
-          <h4 data-i18n="fl_code">Código</h4><pre class="code" tabindex="0"><code>git status                       # qué cambió
+          <details class="ver"><summary data-i18n="see_code">Ver el código</summary><pre class="code" tabindex="0"><code>git status                       # qué cambió
 git switch -c feature/limpieza   # crear y entrar a una rama
 git add -p                       # elegir qué guardar, por partes
 git commit -m "Elimina duplicados en silver"
 git push -u origin feature/limpieza
-git log --oneline -5             # últimos commits</code></pre>
+git log --oneline -5             # últimos commits</code></pre></details>
           <h4 data-i18n="fl_expected">Qué deberías ver</h4><pre class="code out" tabindex="0"><code>[feature/limpieza 3f2a9c1] Elimina duplicados en silver
  1 file changed, 4 insertions(+), 1 deletion(-)</code></pre><p data-i18n="lab_gitflow_outnote">El código de 7 caracteres (3f2a9c1) es distinto en cada commit.</p>
           <h4 data-i18n="fl_errors">Errores comunes</h4><ul data-i18n="lab_gitflow_errors"><li>Hacer commit directo a main sin probar.</li><li>Mensajes como "cambios" o "fix": en un mes nadie sabrá qué fue.</li><li>Subir contraseñas o llaves: agrégalas al .gitignore antes del primer commit.</li></ul>

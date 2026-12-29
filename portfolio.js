@@ -1,7 +1,7 @@
 /* =====================================================================
    Catalina · Portafolio (index.html)
    1. Utilidades e idioma    4. Credencial, proyectos y correo
-   2. Tabla periódica        5. Menú, línea de tiempo y tema
+   2. (libre)                5. Menú, ruta y tema
    3. Textos en inglés       6. Puntero personalizable y arranque
    Las preferencias (idioma, puntero) se comparten con aprende.html.
    ===================================================================== */
@@ -14,95 +14,6 @@ var LANG="es";
 var CAN_HOVER=!window.matchMedia("(hover: none)").matches;
 function L(o){return typeof o==="string"?o:o[LANG]}
 function $(id){return document.getElementById(id)}
-
-/* =====================================================================
-   2. TABLA PERIÓDICA DE HABILIDADES
-   Para cambiar un nivel: lv = "work" (trabajo), "applied" (proyectos) o "learning" (formación).
-   Para agregar un elemento: copia una línea y cambia símbolo, nombre, familia, nivel y "dónde".
-   ===================================================================== */
-var FAM={
- all:{es:"Todo",en:"All"},
- an:{es:"Analytics",en:"Analytics"},
- de:{es:"Data Engineering",en:"Data Engineering"},
- ai:{es:"IA",en:"AI"},
- sec:{es:"Riesgo y seguridad",en:"Risk & security"},
- tool:{es:"Herramientas",en:"Tooling"}
-};
-var LV={work:{es:"Lo uso en mi trabajo",en:"I use it at work"},applied:{es:"Aplicado en proyectos",en:"Applied in projects"},learning:{es:"En formación",en:"Learning"}};
-var ELEMENTS=[
- ["Sq","SQL","an","work",{es:"Todos los días en Seidor, y en los modelos de dbt de Data Pipeline Lab.",en:"Every day at Seidor, and in the dbt models of Data Pipeline Lab."}],
- ["Pb","Power BI","an","work",{es:"Reportes para clientes en Seidor y el tablero de Data Pipeline Lab.",en:"Client reports at Seidor and the Data Pipeline Lab dashboard."}],
- ["Dx","DAX","an","work",{es:"Medidas en los reportes de Power BI que hago en el trabajo.",en:"Measures in the Power BI reports I build at work."}],
- ["Pq","Power Query",  "an","work",{es:"Preparar y transformar datos antes de cargarlos al modelo.",en:"Preparing and shaping data before it reaches the model."}],
- ["Mo",{es:"Modelado de datos",en:"Data modeling"},"an","work",{es:"Modelos para reportes en el trabajo y marts en dbt.",en:"Models for reports at work and marts in dbt."}],
- ["Sf","Snowflake","de","work",{es:"Consultas y optimización de vistas para reportes en Seidor.",en:"Queries and view optimization for reports at Seidor."}],
- ["Fb","Microsoft Fabric","de","work",{es:"Mi práctica en Seidor y proyectos de clientes.",en:"My Seidor practicum and client projects."}],
- ["Me","Medallion","de","work",{es:"Capas bronze, silver y gold en el trabajo.",en:"Bronze, silver and gold layers at work."}],
- ["Py","Python","de","work",{es:"Notebooks y los agentes del kit en el trabajo, y la ingesta de Data Pipeline Lab.",en:"Notebooks and the agent kit at work, and the Data Pipeline Lab ingestion."}],
- ["Pl","Polars","de","applied",{es:"Limpieza de datos en Alterra y en Data Pipeline Lab.",en:"Data cleaning at Alterra and in Data Pipeline Lab."}],
- ["Db","dbt","de","applied",{es:"Modelos staging, intermediate y marts con pruebas en Data Pipeline Lab.",en:"Staging, intermediate and mart models with tests in Data Pipeline Lab."}],
- ["Af","Airflow","de","applied",{es:"Orquesta Data Pipeline Lab todos los días, en Docker.",en:"Runs Data Pipeline Lab every day, in Docker."}],
- ["Dk","DuckDB","de","applied",{es:"El almacén de Data Pipeline Lab.",en:"The warehouse of Data Pipeline Lab."}],
- ["Sp","Spark","de","learning",{es:"Lo estudio para la certificación DP-700.",en:"Studying it for the DP-700 certification."}],
- ["Ml","Machine Learning","ai","applied",{es:"Regresión y clasificación en mis proyectos de aprendizaje.",en:"Regression and classification in my learning projects."}],
- ["Ag",{es:"Agentes de IA",en:"AI agents"},"ai","work",{es:"En el trabajo construyo, con una compañera, un kit de agentes de BI + IA para un cliente. También hice un bootcamp de desarrollo agéntico.",en:"At work I'm building, with a teammate, a BI + AI agent kit for a client. I also took an agentic development bootcamp."}],
- ["Cl","Claude","ai","work",{es:"Es el harness de los agentes del kit que construyo en el trabajo.",en:"It's the harness for the agents in the kit I'm building at work."}],
- ["Ll","LLMs","ai","work",{es:"Son la base de los agentes que construyo en el trabajo.",en:"They power the agents I build at work."}],
- ["Rg","RAG","ai","learning",{es:"Lo estoy aprendiendo.",en:"Currently learning it."}],
- ["Rk",{es:"Análisis de riesgos",en:"Risk analysis"},"sec","work",{es:"Inspección basada en riesgo con API 580 en Bureau Veritas: mi puente hacia la seguridad de IA.",en:"Risk-based inspection with API 580 at Bureau Veritas: my bridge to AI security."}],
- ["Pi",{es:"Seguridad de LLMs",en:"LLM security"},"sec","work",{es:"Preparo la capa de riesgos y seguridad del kit de agentes del trabajo, con una demo que ya funciona.",en:"I'm preparing the risk and security layer of the agent kit at work, with a demo that already works."}],
- ["Ow","OWASP","sec","applied",{es:"Las listas Top 10 para LLM y para aplicaciones agénticas: la guía de mi capa de seguridad y de mi próximo proyecto.",en:"The Top 10 lists for LLM and agentic applications: the guide for my security layer and my next project."}],
- ["Gv",{es:"Gobernanza de IA",en:"AI governance"},"sec","work",{es:"Hice una guía de gobernanza para los agentes del kit: permisos, registro de acciones y aprobación humana.",en:"I made a governance guide for the kit's agents: permissions, action logs and human approval."}],
- ["Ot",{es:"Seguridad OT",en:"OT security"},"sec","applied",{es:"Certificación Claroty Implementation Engineer (seguridad OT e IoT industrial), vigente hasta 2027.",en:"Claroty Implementation Engineer certification (OT and industrial IoT security), valid until 2027."}],
- ["Gt","Git · GitHub","tool","applied",{es:"Ramas y pull requests en mis repositorios.",en:"Branches and pull requests in my repositories."}],
- ["Ga","GitHub Actions","tool","applied",{es:"Pruebas automáticas en cada cambio de Data Pipeline Lab.",en:"Automatic tests on every Data Pipeline Lab change."}],
- ["Pt","pytest","tool","applied",{es:"Pruebas del código de Data Pipeline Lab.",en:"Tests for the Data Pipeline Lab code."}],
- ["Dc","Docker","tool","applied",{es:"Corre Airflow en mi computador.",en:"Runs Airflow on my computer."}],
- ["Az","Azure","tool","applied",{es:"Servicios que he usado en proyectos de Seidor.",en:"Services I have used in Seidor projects."}],
- ["Rd",{es:"Redes",en:"Networking"},"tool","learning",{es:"Tecnólogo en Gestión de Redes de Datos (SENA).",en:"Data Network Management program (SENA)."}]
-];
-
-/* En qué proyectos aparece cada elemento (por símbolo). 1 = Data Pipeline Lab, 2 = AI Security, 3 = Bicicletas, 4 = Tumores */
-var USED={Sq:[1],Pb:[1],Mo:[1],Py:[5,1,2,3,4],Pl:[1],Db:[1],Af:[1],Dk:[1],Ml:[3,4],Ag:[5,2],Cl:[5],Ll:[5,2],Pi:[5,2],Ow:[5,2],Gv:[5,2],Gt:[1,2,3,4],Ga:[1],Pt:[1],Dc:[1]};
-var PROJ={5:{es:"Kit de agentes BI + IA (trabajo)",en:"BI + AI agent kit (work)"},1:"Data Pipeline Lab",2:"AI Security / Agent Governance",3:{es:"Alquiler de bicicletas",en:"Bike rentals"},4:{es:"Tumores benignos o malignos",en:"Benign or malignant tumors"}};
-/* Logo de cada tecnología en el panel. Los logos están en la carpeta stack/ (Devicon, licencia MIT, y Simple Icons, CC0).
-   Los de un solo color ya traen su color de marca dentro del archivo. Las que no tienen logo libre usan un ícono genérico. */
-var LOGO={Py:"stack/python.svg",Af:"stack/apacheairflow.svg",Sp:"stack/apachespark.svg",Gt:"stack/git.svg",Ga:"stack/githubactions.svg",Pt:"stack/pytest.svg",Dc:"stack/docker.svg",Az:"stack/azure.svg"};
-Object.assign(LOGO,{Cl:"stack/claude.svg",Sf:"stack/snowflake.svg",Pl:"stack/polars.svg",Db:"stack/dbt.svg",Dk:"stack/duckdb.svg",Ow:"stack/owasp.svg"});
-var INVERT={Ow:1}; /* logos negros que se aclaran en modo oscuro */
-var GLYPH={Sq:"🗄️",Pb:"📊",Dx:"ƒx",Pq:"🔀",Mo:"⭐",Fb:"🧵",Me:"🥇",Ml:"🧠",Ag:"🤖",Ll:"💬",Rg:"📚",Rk:"⚠️",Ot:"🏭",Pi:"🛡️",Gv:"📋",Rd:"🌐"};
-function tileHTML(s){
- if(LOGO[s]) return '<img src="'+LOGO[s]+'" alt="" width="120" height="120"'+(INVERT[s]?' class="inv"':'')+'>';
- return '<span class="glyph">'+(GLYPH[s]||s)+'</span>';
-}
-var ptFam="all", ptSel=0;
-function drawPT(){
- $("ptFilters").innerHTML=Object.keys(FAM).map(function(k){return '<button type="button" data-f="'+k+'" aria-pressed="'+(k===ptFam)+'">'+L(FAM[k])+'</button>'}).join("");
- $("ptable").innerHTML=ELEMENTS.map(function(e,i){
-  var on=ptFam==="all"||e[2]===ptFam;
-  return '<button type="button" class="el '+e[3]+(on?"":" dim")+(ptSel===i?" sel":"")+'" data-i="'+i+'" aria-pressed="'+(ptSel===i)+'" aria-controls="elPanel"'+(on?"":' tabindex="-1"')+' aria-label="'+L(e[1])+', '+L(LV[e[3]])+'">'+
-   '<span class="n">'+String(i+1).padStart(2,"0")+'</span><span class="sym">'+e[0]+'</span><span class="nm">'+L(e[1])+'</span></button>';
- }).join("");
- drawPanel();
-}
-/* Panel lateral: se abre con el elemento que tocas */
-function drawPanel(){
- var e=ELEMENTS[ptSel], p=$("elPanel"), u=USED[e[0]]||[];
- p.className="el-panel "+e[3];
- p.innerHTML='<div class="ph"><span>N.º '+String(ptSel+1).padStart(2,"0")+'</span><span>'+e[0]+'</span></div>'+
-  '<div class="tile" aria-hidden="true">'+tileHTML(e[0])+'</div>'+
-  '<h3>'+L(e[1])+'</h3><p class="fam">'+L(FAM[e[2]])+'</p>'+
-  '<span class="lvlb"><span class="lv '+e[3]+'"></span>'+L(LV[e[3]])+'</span>'+
-  '<hr><p class="uh">'+L({es:"Dónde",en:"Where"})+'</p><p class="where">'+L(e[4])+'</p>'+
-  '<hr><p class="uh">'+L({es:"Usado en mis proyectos",en:"Used in my projects"})+'</p>'+
-  (u.length?'<ul class="used">'+u.map(function(n){return n===5?'<li><span class="work-item"><small>💼</small>'+L(PROJ[5])+'</span></li>':'<li><button type="button" data-goto="'+n+'"><small>0'+n+'</small>'+L(PROJ[n])+'</button></li>'}).join("")+'</ul>'
-   :'<p class="none">'+L({es:"Todavía no está en un proyecto público.",en:"Not in a public project yet."})+'</p>');
-}
-$("ptFilters").addEventListener("click",function(e){var b=e.target.closest("[data-f]"); if(!b) return; ptFam=b.dataset.f;
- var first=ELEMENTS.findIndex(function(x){return ptFam==="all"||x[2]===ptFam}); if(ptFam!=="all"&&ELEMENTS[ptSel][2]!==ptFam) ptSel=first; drawPT()});
-$("ptable").addEventListener("click",function(e){var b=e.target.closest("[data-i]"); if(!b) return; ptSel=+b.dataset.i;
- [].forEach.call($("ptable").children,function(x){var s=+x.dataset.i===ptSel; x.setAttribute("aria-pressed",s); x.classList.toggle("sel",s)}); drawPanel()});
-$("elPanel").addEventListener("click",function(e){var b=e.target.closest("[data-goto]"); if(!b) return; openProject(+b.dataset.goto,true)});
 
 /* =====================================================================
    3. TEXTOS EN INGLÉS (el español está en el HTML)
@@ -228,6 +139,76 @@ var EN={
  c_li:"Message me on LinkedIn", c_mail:"Send an email", c_copy:"Copy",
  ft:"Handmade with HTML, CSS and JavaScript", top:"Back to top"
 };
+Object.assign(EN,{
+ "rn4": "Transition",
+ "rn7": "AI & networks",
+ "rn8": "Trusted AI",
+ "rd8": "Next",
+ "rg0": "<li>Metallurgical engineering</li>",
+ "rg1": "<li>Non-destructive testing</li><li>Thickness measurement</li><li>Data traceability</li><li>Predictive maintenance</li>",
+ "rg2": "<li>Regression</li><li>Classification</li><li>Git</li>",
+ "rg3": "<li>API 580 (RBI)</li><li>Risk analysis</li><li>Cloud data lake</li>",
+ "rg4": "<li>Python</li><li>scikit-learn</li><li>BI and Big Data</li><li>Cloud</li><li>OT security</li>",
+ "rg5": "<li>Python</li><li>Pandas</li><li>Polars</li><li>Medallion</li><li>Azure</li>",
+ "rg6": "<li>Power BI</li><li>Snowflake</li><li>Microsoft Fabric</li><li>Python</li><li>Claude</li><li>AI agents</li>",
+ "rg7": "<li>Artificial Intelligence</li><li>Data networks</li>",
+ "rg8": "<li>OWASP</li><li>LLM security</li><li>AI governance</li>",
+ "s5": "From the plant to the data",
+ "s5_p": "I started out checking pipelines and today I check tables. Tap a stop to see what I did and with what.",
+ "t8_t": "Data and AI you can trust",
+ "t8_o": "I bring my inspector's eye to the agents I build.",
+ "s2": "My toolbox",
+ "tb_d": "Data",
+ "tb_e": "Engineering",
+ "tb_a": "AI",
+ "tb_s": "Risk and security",
+ "tb_mod": "Modeling",
+ "tb_spark": "Spark (learning)",
+ "tb_ag": "AI agents",
+ "tb_rag": "RAG (learning)",
+ "tb_risk": "Risk analysis",
+ "tb_gov": "AI governance",
+ "tb_ot": "OT security",
+ "tb_net": "Networking (studying)",
+ "s1": "Who checks your data",
+ "ln_aria": "Photo with an inspection lens. Use the arrow keys to move it",
+ "ln1": "4 years in the field",
+ "ln2": "AI agents",
+ "ln_hint": "Move the lens over the photo.",
+ "r0_0": "Executive solution · Seidor",
+ "r0_1": "A Power BI solution took over 6 hours to load.",
+ "r0_2": "Team optimization on Snowflake.",
+ "r0_3": "From 80 to 2 million rows. Loads in minutes.",
+ "r1_0": "Sales validation · Seidor",
+ "r1_1": "A view multiplied rows about 71 times through its joins.",
+ "r1_2": "I found it and validated sales against the certified layer.",
+ "r1_3": "The figures matched exactly.",
+ "r2_0": "Data Pipeline Lab",
+ "r2_1": "The electricity demand forecast isn't equally accurate everywhere.",
+ "r2_2": "A daily pipeline comparing four grid operators.",
+ "r2_3": "1.0% error in Texas and 10.1% in California, over one week of data.",
+ "r3_0": "KNN project",
+ "r3_1": "Variables on very different scales.",
+ "r3_2": "Standardize them before training.",
+ "r3_3": "Accuracy rose from 92% to 96%.",
+ "s6": "Inspection report",
+ "s6_p": "What I found, what I did and what changed.",
+ "rp_h": "Finding",
+ "rp_a": "Action",
+ "rp_r": "Result",
+ "sm1": "🏆 Winning team, virtual category · Seidor AI agent hackathon, Nov 2026",
+ "sm2": "🏭 Claroty Implementation Engineer · valid until 2027",
+ "sm3": "🎬 5 recaps on YouTube · ✍️ 3 articles on Medium",
+ "s8": "What needs sorting out?",
+ "s3": "Projects you can check",
+ "n5": "My route",
+ "n6": "Results",
+ "hire_link": "Let's talk",
+ "h_b2": "Let's talk",
+ "h_avail": "Let's talk about your data",
+ "bd_next_v": "Data and AI you can trust"
+});
+Object.assign(EN,{"p0_t": "Inspection dashboard", "p0_m": "Demo · Dec 2026", "p0_s": "Made-up data", "p0_q": "Which piece of plant equipment needs checking first? Thickness, corrosion rate, remaining life and a risk matrix in one place.", "p0_g": "<li>A risk matrix that filters the equipment</li><li>Remaining life per item</li><li>Suggested date for the next inspection</li><li>Fictional plant, no client data</li>", "p0_b": "Try the demo", "p0_alt": "Demo dashboard with indicators, a risk matrix and an equipment list", "more": "Learning projects:", "h_stack": "I help industrial, energy and service companies get their data in order: Power BI dashboards, Snowflake and Fabric platforms, and AI agents with clearly defined permissions and risks.", "sv4_t": "An AI agent on your data, with controls"});
 var UI={
  es:{title:"Catalina García · Datos con ojo de inspectora",lang:"Read in English",cur:"Personalizar el puntero",theme:"Cambiar entre modo claro y oscuro",copied:"Copiado ✓",copy:"Copiar"},
  en:{title:"Catalina García · Data with an inspector's eye",lang:"Leer en español",cur:"Customize the pointer",theme:"Switch between light and dark mode",copied:"Copied ✓",copy:"Copy"}
@@ -250,33 +231,40 @@ function setLang(l){
  $("curBtn").setAttribute("aria-label",UI[l].cur);
  $("theme").setAttribute("aria-label",UI[l].theme);
  document.querySelectorAll("[data-cv]").forEach(function(e){e.setAttribute("href",l==="en"?"cv-catalina-garcia-en.pdf":"cv-catalina-garcia.pdf")});
- drawPT(); markCursor();
+ markCursor();
  save("lang",l);
 }
 $("lang").addEventListener("click",function(){setLang(LANG==="es"?"en":"es")});
 
 /* =====================================================================
-   4. CREDENCIAL, PROYECTOS Y CORREO
+   4. LUPA, PROYECTOS Y CORREO
    ===================================================================== */
 (function(){
- var card=$("badge"), front=card.querySelector(".front"), back=card.querySelector(".back");
- card.querySelectorAll("[data-flip]").forEach(function(b){b.addEventListener("click",function(){
-  var f=card.classList.toggle("flipped");
-  front.setAttribute("aria-hidden",f); back.setAttribute("aria-hidden",!f);
-  (f?back:front).querySelector("[data-flip]").focus({preventScroll:true});
- })});
+ var l=$("lens"), x=27, y=58;
+ function put(){l.style.setProperty("--lx",x+"%"); l.style.setProperty("--ly",y+"%")}
+ function move(e){var r=l.getBoundingClientRect(); x=(e.clientX-r.left)/r.width*100; y=(e.clientY-r.top)/r.height*100; put()}
+ l.addEventListener("pointermove",move); l.addEventListener("pointerdown",move);
+ l.addEventListener("keydown",function(e){var d={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key]; if(!d) return; e.preventDefault();
+  x=Math.max(0,Math.min(100,x+d[0])); y=Math.max(0,Math.min(100,y+d[1])); put()});
+ put();
 })();
+
+/* Ruta: cada parada muestra su detalle */
+document.querySelectorAll(".stn").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll(".stn").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+ document.querySelectorAll(".st").forEach(function(s){s.hidden=s.id!=="st-"+b.dataset.s});
+})});
 
 /* Proyectos en acordeón: se abre uno a la vez */
 function openProject(n,scroll){
  document.querySelectorAll(".acc-item").forEach(function(it,i){
-  var on=i+1===n; it.classList.toggle("open",on); it.querySelector(".acc-tab").setAttribute("aria-expanded",on);
+  var on=i===n; it.classList.toggle("open",on); it.querySelector(".acc-tab").setAttribute("aria-expanded",on);
  });
  var it=$("proj-"+n);
  if(scroll) it.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  var h=it.querySelector("h3"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
 }
-document.querySelectorAll(".acc-tab").forEach(function(t,i){t.addEventListener("click",function(){openProject(i+1,window.innerWidth<860)})});
+document.querySelectorAll(".acc-tab").forEach(function(t,i){t.addEventListener("click",function(){openProject(i,window.innerWidth<860)})});
 
 /* Video del hero: si existe hero.mp4 / hero.webm, reemplaza la foto y se repite sin sonido */
 var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -285,41 +273,6 @@ var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(calm) return;
  v.addEventListener("loadeddata",function(){img.hidden=true; v.hidden=false; v.play().catch(function(){})});
  v.load();
-})();
-
-/* Intro: subtítulos animados sobre la foto */
-(function(){
- var btn=$("introBtn"), cap=$("caption"), ring=btn.querySelector(".ring"), ic=btn.querySelector(".ic");
- var LINES={es:["Hola, soy Catalina 👋","Durante cuatro años inspeccioné tuberías en campo.","Hoy inspecciono datos: Power BI, Snowflake, Fabric y pipelines.","Y estoy aprendiendo a hacer seguros los agentes de IA.","¿Tus datos no cuadran? Hablemos."],
-  en:["Hi, I'm Catalina 👋","For four years I inspected pipelines in the field.","Today I inspect data: Power BI, Snowflake, Fabric and pipelines.","And I'm learning to make AI agents safe.","Data not adding up? Let's talk."]};
- var STEP=2800, timer=null, raf=null, t0=0;
- function stop(){clearTimeout(timer); cancelAnimationFrame(raf); cap.classList.remove("on"); ring.style.setProperty("--p",0); ic.textContent="▶"; btn.setAttribute("aria-pressed","false")}
- function show(i){
-  var lines=LINES[LANG]; if(i>=lines.length){stop();return}
-  cap.classList.remove("on");
-  setTimeout(function(){cap.textContent=lines[i]; cap.classList.add("on")},i?250:0);
-  timer=setTimeout(function(){show(i+1)},STEP);
- }
- function tick(){var p=Math.min(1,(performance.now()-t0)/(STEP*LINES.es.length)); ring.style.setProperty("--p",p); if(p<1) raf=requestAnimationFrame(tick)}
- var iv=$("introVid"), hasIntro=false;
- iv.addEventListener("loadedmetadata",function(){hasIntro=true});
- iv.preload="metadata"; iv.load();
- function stopVideo(){
-  iv.pause(); iv.hidden=true;
-  var hv=$("heroVid"); if(hv.readyState>1&&!calm){hv.hidden=false} else {$("heroImg").hidden=false}
-  ring.style.setProperty("--p",0); ic.textContent="▶"; btn.setAttribute("aria-pressed","false");
- }
- iv.addEventListener("timeupdate",function(){if(iv.duration) ring.style.setProperty("--p",iv.currentTime/iv.duration)});
- iv.addEventListener("ended",stopVideo);
- btn.addEventListener("click",function(){
-  if(hasIntro){
-   if(btn.getAttribute("aria-pressed")==="true"){stopVideo();return}
-   $("heroImg").hidden=true; $("heroVid").hidden=true; iv.hidden=false; iv.currentTime=0; iv.play();
-   btn.setAttribute("aria-pressed","true"); ic.textContent="❚❚"; return;
-  }
-  if(btn.getAttribute("aria-pressed")==="true"){stop();return}
-  btn.setAttribute("aria-pressed","true"); ic.textContent="❚❚"; t0=performance.now(); tick(); show(0);
- });
 })();
 
 /* Agendar llamada: abre el calendario en una ventana; sin enlace, abre el correo */
@@ -352,14 +305,13 @@ $("copyMail").addEventListener("click",function(){
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){open(false); btn.focus()}});
 })();
 
-/* La línea morada de "Camino" se dibuja a medida que bajas */
+/* La tubería de "Mi ruta" se llena a medida que bajas */
 (function(){
- var tl=$("timeline");
- if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){tl.style.setProperty("--prog","1");return}
+ var r=$("route");
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){r.style.setProperty("--prog","1");return}
  function upd(){
-  var r=tl.getBoundingClientRect(), vh=window.innerHeight;
-  var p=Math.min(1,Math.max(0,(vh*0.7-r.top)/r.height));
-  tl.style.setProperty("--prog",p.toFixed(3));
+  var b=r.getBoundingClientRect(), vh=window.innerHeight;
+  r.style.setProperty("--prog",Math.min(1,Math.max(0,(vh-b.top)/(vh*0.7))).toFixed(3));
  }
  window.addEventListener("scroll",upd,{passive:true}); window.addEventListener("resize",upd); upd();
 })();
